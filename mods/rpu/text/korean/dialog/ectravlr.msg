@@ -7,7 +7,7 @@
 {106}{}{글쎄... 나도 잘 모르겠소. 이 지역엔 나도 상당히 신참이고 이 곳들 외에는 가본 적이 없소.}
 
 # this is calculated numerically in the script, separate range for consistency between UP/RP
-{1107}{}{뉴 리노.}
+{1107}{}{뉴 레노.}
 {1108}{}{볼트 시티.}
 {1109}{}{레딩.}
 {1110}{}{더 덴.}
