@@ -1,8 +1,8 @@
-# RPU 한국어 번역 — v2.4.34-native.3
+# RPU 한국어 번역 — v2.4.34-native.4
 
 **공식 RPU 2.4.34용 한국어 번역 및 글자 잘림 수정 통합 패키지**
 
-[**정식 릴리즈 및 다운로드**](https://github.com/munument1/Fallout2-RPU-KR/releases/tag/v2.4.34-native.3)
+[**정식 릴리즈 및 다운로드**](https://github.com/munument1/Fallout2-RPU-KR/releases/tag/v2.4.34-native.4)
 
 ## 이번 업데이트 (2026-10-26)
 
@@ -16,8 +16,8 @@
 
 ## 다운로드 파일
 
-- **[RPU-KR-v2.4.34-with-HRP-fix.zip](https://github.com/munument1/Fallout2-RPU-KR/releases/download/v2.4.34-native.3/RPU-KR-v2.4.34-with-HRP-fix.zip)** — 공식 RPU 2.4.34용 번역+글자 잘림 통합 패키지(권장)
-- [korean-classic-data.zip](https://github.com/munument1/Fallout2-RPU-KR/releases/download/v2.4.34-native.3/korean-classic-data.zip) — 번역만 적용하는 패키지. HRP DLL 변경 없음
+- **[RPU-KR-v2.4.34-with-HRP-fix.zip](https://github.com/munument1/Fallout2-RPU-KR/releases/download/v2.4.34-native.4/RPU-KR-v2.4.34-with-HRP-fix.zip)** — 공식 RPU 2.4.34용 번역+글자 잘림 통합 패키지(권장)
+- [korean-classic-data.zip](https://github.com/munument1/Fallout2-RPU-KR/releases/download/v2.4.34-native.4/korean-classic-data.zip) — 번역만 적용하는 패키지. HRP DLL 변경 없음
 - [한국어 텍스트 엔진 v1.2.4](https://github.com/munument1/Fallout2-Korean-Text-Engine/releases/tag/v1.2.4) — 한글 출력 설치기
 
 ## 설치 방법
