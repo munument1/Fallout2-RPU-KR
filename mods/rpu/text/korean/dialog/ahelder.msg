@@ -1,15 +1,11 @@
 {100}{}{당신은 마을의 장로를 본다.}
 {101}{}{장로다.}
 {102}{}{장로는 말 그대로 나이가 아주 많습니다. 당신이 기억하는 그 누구보다도 말이죠. 하지만 그녀는 이 고난의 시기에 마을을 이끌 힘과 열정을 여전히 가지고 있습니다.}
-{103}{aeld1}{Congratulations, Chosen One, you have survived the Temple of Trials. Are
- you ready for your quest?}
+{103}{aeld1}{축하하네, 선택받은 자여. 시련의 사원에서 살아 돌아왔구먼. 임무를 떠날 준비는 되었나?}
 {104}{}{대체 이게 무슨 짓- 시련의 사원에서 내가 죽길 바란 겁니까?}
 {105}{}{물론입니다.}
 {106}{}{좀 더 생각을 해봐야겠어요.}
-{107}{aeld2a}{I am proud of you, Chosen. You have overcome much. Now. You must go find Vault
- 13. Vault 13. Bring the GECK home. GECK. Here is a shiny bottle. Vic gave us this. Vic.
- He is a trader in Klamath. Klamath. Go to Vic. Find Vault 13. Find GECK. Come home. Do
- your best, child.}
+{107}{aeld2a}{자네가 자랑스럽네, 선택받은 자여. 많은 것을 이겨냈지. 자, 이제. 자네는 볼트 13을 찾아야 하네. 볼트 13. GECK을 마을로 가져오게. GECK. 여기 반짝이는 병이 있네. 빅이 우리에게 준 것이지. 빅. 그는 클라마스의 상인이네. 클라마스. 빅에게 가게. 볼트 13을 찾게. GECK을 찾게. 그리고 돌아오게. 최선을 다하게, 얘야.}
 {112}{aeld2b}{자네는 볼트를 찾지 못했네. 볼트를 찾게! 볼트 13을.}
 {113}{}{어.}
 {114}{aeld3}{선택받은 자여, 우리가 모두 죽기를 바라나? 자네는 반드시 볼트를 찾아야 하네!}
@@ -22,18 +18,14 @@
 {121}{}{난 내 자신을 죽음으로 몰아가지 않을 겁니다!}
 {122}{}{내가 해야하는 일이 뭔지 다시 말씀해주시겠어요?}
 {123}{}{지금 갑니다.}
-{124}{aeld5}{That is good news, but not enough to save us. You must come back soon with the
- GECK or our people will die!}
+{124}{aeld5}{좋은 소식이네만, 그것만으로는 우리를 구할 수 없네. GECK을 가지고 어서 돌아와야 하네. 그렇지 않으면 우리 부족은 죽고 말 걸세!}
 {125}{}{정보가 조금 더 필요해요.}
 {126}{}{좋아요, 지금 가겠어요.}
-{127}{aeld6}{You survived. The Chosen One cannot be weak or we are all doomed. Are you
- prepared for your quest?}
+{127}{aeld6}{살아남았구먼. 선택받은 자가 나약해서는 안 되네. 그랬다간 우리 모두 끝장이야. 임무를 떠날 준비는 되었나?}
 {128}{}{난 시험에 통과했다고요. 물론 준비 되어있죠.}
 {129}{}{생각을 조금 해봐야겠어요.}
 {130}{}{난 내 자신을 죽음으로 몰아가지 않을 겁니다!}
-{131}{aeld7}{Pay attention. Find the holy Vault 13 and bring back the GECK. Vic, the trader
- from Klamath, brought us the flask from the holy Thirteen. Start your search with him.
- The disk will remind you of your task. May the gods of the Vault watch over you.}
+{131}{aeld7}{잘 듣게. 성스러운 볼트 13을 찾아 GECK을 가져와야 하네. 클라마스의 상인 빅이 성스러운 13에서 나온 플라스크를 우리에게 가져다주었지. 그 사람부터 찾아보게. 디스크가 자네의 임무를 일깨워 줄 걸세. 볼트의 신들께서 자네를 지켜주시기를.}
 {133}{}{내가 출발하기 전에, 질문 드릴 것이 몇 가지 있어요.}
 {134}{}{안녕히 계세요. 부족을 실망시키지 않을겁니다.}
 {135}{aeld8}{아주 좋네. 내게 자네가 결심한 것을 보여주게 - 하지만 너무 오래 걸리지는 말게.}
@@ -44,55 +36,43 @@
 {140}{}{클라마스는 어떻게 가야하죠?}
 {141}{}{볼트 13은 어디에 있죠?}
 {142}{}{다시 생각해 보니, 지금은 어떤 도움도 필요하지 않아요. 안녕히.}
-{143}{aeld10}{It is a holy artifact - the Garden of Eden Creation Kit. The disks promise it
- will make our lands green and our village prosperous. It will save us. More, I do not know.}
+{143}{aeld10}{성스러운 유물이라네. 에덴 동산 창조 키트지. 디스크에 따르면 그것이 우리 땅을 푸르게, 우리 마을을 풍요롭게 해 준다고 하네. 그것이 우리를 구할 걸세. 그 이상은 나도 모르네.}
 {144}{}{알고 싶은 게 더 있어요.}
 {145}{}{안녕히 계세요.}
 {146}{aeld11}{클라마스는 동쪽에 있네.}
 {147}{}{거기에 내가 배워야 할 다른 것들이 있겠죠.}
 {148}{}{난 준비됐어요. 안녕히.}
-{149}{aeld12}{The holy Thirteen? I cannot help you. Only the Vault Dweller knew. His tales have
- the sound of a perilous journey. }
+{149}{aeld12}{성스러운 13 말인가? 그건 도와줄 수가 없네. 그걸 아는 건 볼트 거주자뿐이었지. 그분의 이야기를 들어 보면 험난한 여정이었던 것 같네.}
 {150}{}{이해했어요. 내가 원했던 것보다도 더 많은 것을 알았어요.}
 {151}{}{안녕히 계세요, 장로님.}
-{152}{aeld13}{Being a coward will kill us all! Including you. You passed
- the Temple Trials. We have faith in you. We need you.}
+{152}{aeld13}{겁쟁이처럼 굴다가는 우리 모두가 죽네! 자네도 마찬가지고. 자네는 사원의 시련을 통과했네. 우리는 자네를 믿네. 우리에겐 자네가 필요해.}
 {153}{}{너무 빨리는 안 돼요, 노인네. 이 일에 대해 생각할 시간이 필요하다고요!}
 {154}{}{당신이 바라시는 대로, 장로시여.}
 {155}{aeld14a}{자네는 우리를 배신했네. 자네는 비명횡사하게 될 게야.}
 {156}{aeld14b}{자네는 반역자야!}
 {157}{aeld14c}{왜 이런 짓을 하는건가?}
 {158}{aeld14d}{자네가 어둠의 영혼을 가진것을 알겠네!}
-{159}{aeld15}{Then take this flask. It is from the holy Vault 13. Vic, a trader in Klamath,
- brought it to us. He may know where the vault is. You may also need some of what they
- call money. Here.}
+{159}{aeld15}{그렇다면 이 플라스크를 가져가게. 성스러운 볼트 13에서 나온 것이네. 클라마스의 상인 빅이 우리에게 가져다주었지. 그라면 볼트가 어디 있는지 알지도 모르네. 돈이라고 부르는 것도 좀 필요할 걸세. 여기 있네.}
 {160}{}{어? 내 임무가 뭐라고 하셨죠?}
 {161}{}{더 말해 주실 것은 없나요?}
 {162}{}{행운을 빌어주세요, 장로님. 나는 당신의 기대를 저버리지 않겠습니다.}
 {163}{aeld16}{클라마스에 있는 빅을 찾도록 하게. 우리는 자네를 믿고 있다네.}
-{164}{aeld17}{It's good to see you again, Child. I don't mean to be abrupt but I see you
- haven't completed your quest to find the holy Thirteen. Please, let's not waste time
- talking. The need of our people is great. Go find the Vault!}
+{164}{aeld17}{다시 보니 반갑구나, 얘야. 서두르려는 건 아니네만, 보아하니 아직 성스러운 13을 찾는 임무를 마치지 못했군. 부디 이야기로 시간을 허비하지 말자꾸나. 우리 부족은 몹시 절박하다네. 어서 가서 볼트를 찾게!}
 {165}{}{나 간다 지금.}
 {166}{}{알았어요, 지금 갑니다.}
 {167}{}{실망시키지 않겠습니다.}
 {168}{}{하고 있다구요, 알겠어요?}
-{169}{aeld18}{Once again you return without the GECK. Our crops begin to fail us, Chosen. Our
- need becomes greater with the passage of time. Go find the holy Thirteen!}
+{169}{aeld18}{또 GECK 없이 돌아왔구먼. 작물들이 말라 죽기 시작했네, 선택받은 자여. 시간이 갈수록 우리는 더 절박해지고 있어. 가서 성스러운 13을 찾게!}
 {170}{}{알았다, 나 간다 지금.}
 {171}{}{네, 장로님.}
 {172}{}{우리 사람들의 기대를 저버리지 않겠습니다, 장로님.}
 {173}{}{이봐요, 당신이 더 잘 할 수 있을거라고 생각 하시면... }
-{174}{aeld19}{Chosen One, things are not well here. We need the GECK if our village is to
- survive. Our people grow weak with hunger and our food reserves will not last much
- longer. Please, find the holy Thirteen and return to us. Go now.}
+{174}{aeld19}{선택받은 자여, 이곳 사정이 좋지 않네. 마을이 살아남으려면 GECK이 필요하네. 사람들은 굶주려 기운을 잃어 가고, 비축해 둔 식량도 오래가지 못할 걸세. 부디 성스러운 13을 찾아 돌아와 주게. 어서 가게.}
 {175}{}{나 간다.}
 {176}{}{잘 알았어요. 지금 갑니다.}
 {177}{}{GECK을 찾아서 마을을 구하는데 최선을 다하겠어요.}
 {178}{}{재촉하지 마요, 노인네. 최선을 다하고 있어요.}
-{179}{aeld20}{Child, our need is greater than ever before. Our people sicken, the brahmin
- are dying, and our food is all but gone. The blight of the land can only be cured with
- the GECK. Go, find the GECK and save our people.}
+{179}{aeld20}{얘야, 우리는 어느 때보다도 절박하네. 사람들은 병들고, 브라민은 죽어 가고, 식량은 거의 바닥났어. 이 땅의 병은 GECK으로만 고칠 수 있네. 가서 GECK을 찾아 우리 부족을 구하게.}
 {180}{}{나 이해했다.}
 {181}{}{지금 가도록 할게요.}
 {182}{}{용서하세요 장로님. 지체없이 GECK을 찾겠습니다.}
@@ -113,8 +93,7 @@
 {211}{}{배를 한 척 가지고 있어요. }
 {212}{eeld5}{날아다니는 기계를 타고 온 사람들이 마을에 와서 우리들을 기계에 태웠네. 다른 이들도 있었는데 - 성스러운 13에서 온 자들이었지 뭔가! 난 우리가 구원 받은 줄 알았네. 우리가 천국으로 가게 될 줄 알았지. (한숨)}
 {213}{}{그리고는요?}
-{214}{eeld5a}{Then they brought us here, to hell. They have killed most of us with something they call effeevee. They will kill us all before they are through!
- Do you know what must be done, Chosen One?}
+{214}{eeld5a}{그러고는 우리를 이 지옥으로 끌고 왔네. 그자들이 에프이브이라는 것으로 우리 대부분을 죽였어. 일이 끝나기 전에 우리를 전부 죽일 걸세! 무엇을 해야 하는지 알겠나, 선택받은 자여?}
 {215}{}{에프이브이?}
 {216}{}{네.}
 {217}{}{아뇨.}

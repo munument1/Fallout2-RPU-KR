@@ -332,8 +332,7 @@
 {811}{}{알았어. 제트 제작에 대해 다시 얘기해보자.}
 
 # 121. PROTEIN 1? (118)
-{820}{myn121}{Before the Big One some meat companies were experimenting with a cheap protein extract for growing food, but they had to ditch it.
- One little skin bacteria contaminates it, and it's all screwed.}
+{820}{myn121}{대폭발 전에 몇몇 육류 회사들이 식량 재배용 싸구려 단백질 추출물로 실험을 했었지. 근데 결국 버려야 했어. 피부 세균 하나만 들어가도 오염돼서 완전히 망하거든.}
 {821}{}{망쳤다고? 어떻게?}
 
 # 122. PROTEIN 2? (121)
@@ -693,8 +692,7 @@
 {1498}{}{안됐다, 마이론. 이제 가봐야겠어.}
 
 # 227. WELL WHAT 2 (226)
-{1505}{myn227}{They've forgotten I'M the reason they control Reno AND the reason why Redding'll be sucking at their tit in a few
- months. Most Mordinos got more hair on their butt than brain cells, y'know what I'm saying?}
+{1505}{myn227}{놈들은 리노를 쥐고 있는 게 나 덕분이라는 걸 잊었어. 몇 달만 지나면 레딩이 놈들 젖꼭지나 빨게 될 것도 나 덕분이고. 모르디노 놈들 대부분은 뇌세포보다 엉덩이 털이 더 많다니까. 무슨 말인지 알지?}
 {1506}{}{어, 내가, 널 도울 수 있다고 했잖아...}
 {1507}{}{넌 여기서 썩기 너무 아까워, 마이론... 내 말대로 여길 떠나야해.}
 {1509}{}{그들이 왜 니 말을 듣지 않는지 이제 알 것 같다.}
