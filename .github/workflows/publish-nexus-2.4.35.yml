@@ -1,0 +1,162 @@
+name: Publish RPU Korean 2.4.35 to Nexus
+on:
+  push:
+    branches: ['publish/nexus-rpu-2.4.35-native.1']
+    paths:
+      - '.github/workflows/publish-nexus-2.4.35.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nexus-rpu-2-4-35-native-1
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the exact released archive
+        run: |
+          curl -fL --retry 2 --max-time 120 https://github.com/munument1/Fallout2-RPU-KR/releases/download/v2.4.35-native.1/korean-classic-data.zip -o korean-classic-data.zip
+          echo 'c8b35df54ea0235a1fd1908e2d061ab5e6d243f76a41ac852b4d8fa13cdb9d77  korean-classic-data.zip' | sha256sum -c -
+      - name: Publish using official Nexus API
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, time, urllib.parse, urllib.request, urllib.error
+          from pathlib import Path
+          
+          BASE = "https://api.nexusmods.com/v3"
+          MOD_ID = "1846835937466"
+          VERSION = "2.4.35-native.1"
+          NAME = "RPU 2.4.35 Korean Data Only"
+          MARK = "[b]공식 RPU 2.4.35용 최신 한국어 번역[/b]"
+          CHANGELOG = "공식 RPU 2.4.35 원문에 맞춰 레베카 경고 대사 5줄 추가, 기존 번역 10줄 수정. 기존 번역 및 자막 개선 유지. 번역 데이터 전용으로 sfall/HRP DLL은 포함하지 않습니다. 실제 게임 및 sfall 4.5.2 한글 표시·줄바꿈 미검증."
+          FILE_NOTE = "공식 RPU 2.4.35용 한국어 번역 데이터 전용. 레베카 경고 대사 5줄 추가 및 기존 번역 10줄 수정. sfall·HRP DLL 미포함. 2.4.34 전용 HRP DLL 사용 금지. 게임 실행 및 sfall 4.5.2 한글 표시 미검증."
+          KEY = os.environ.get("NEXUSMODS_API_KEY")
+          assert KEY, "NEXUSMODS_API_KEY secret is missing"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          def api(method, path, payload=None):
+              assert path.startswith("/") and not path.startswith("//")
+              data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
+              request = urllib.request.Request(BASE+path, data=data, method=method,
+                  headers={"apikey": KEY, "Accept":"application/json", "Content-Type":"application/json", "User-Agent":"RPU-Korean-Publisher/1.0"})
+              try:
+                  with opener.open(request, timeout=60) as response:
+                      raw=response.read()
+                      print(method, path, response.status, flush=True)
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as exc:
+                  # Never print response headers, URLs carrying signatures, or credential-bearing bodies.
+                  raise RuntimeError(f"Nexus API {method} {path}: HTTP {exc.code}") from None
+          def mod():
+              m=api("GET", "/games/fallout2/mods/186")["data"]
+              assert str(m["id"]) == MOD_ID and str(m["game_scoped_id"]) == "186"
+              assert (m["uploader"]["name"] or "").casefold()=="party1noodle"
+              assert m["status"]=="published" and "RPU" in m["name"]
+              return m
+          def rows():
+              groups=api("GET", f"/mods/{MOD_ID}/files")["data"]["mod_files"]
+              result=[]
+              for g in groups:
+                  versions=api("GET", f"/mod-files/{g['id']}/versions")["data"]["versions"]
+                  for v in versions:
+                      print("Existing file:", g["id"], v["id"], v["name"], v["version"], v["category"], v["security_scan_status"], flush=True)
+                      result.append(v)
+              return result
+          def find_version(values):
+              matches=[v for v in values if v["version"]==VERSION]
+              if matches:
+                  assert len(matches)==1 and matches[0]["name"]==NAME and matches[0]["size_in_bytes"]==2403028, "Conflicting existing version; stopped"
+                  return matches[0]
+              return None
+          
+          m=mod()
+          old_desc=m["description"]
+          assert isinstance(old_desc,str) and len(old_desc)>100, "Missing old description; stopped"
+          # Preserve the legacy files and their install path, while making the new data-only file the primary main.
+          existing=rows()
+          v=find_version(existing)
+          content=Path("korean-classic-data.zip").read_bytes()
+          assert len(content)==2403028
+          assert hashlib.sha256(content).hexdigest()=="c8b35df54ea0235a1fd1908e2d061ab5e6d243f76a41ac852b4d8fa13cdb9d77"
+          if v is None:
+              assert m["version"] in ("2.4.34-kr1.5", "2.4.35-native.1"), "Unexpected mod version; stopped"
+              assert any(x["category"]=="main" and "2.4.34" in x["version"] for x in existing), "Expected legacy main not found; stopped"
+              digest=hashlib.md5(content).digest()
+              session=api("POST","/uploads",{"size_bytes":len(content),"filename":"korean-classic-data.zip","md5":digest.hex()})["data"]
+              uid=session["id"]
+              url=session["presigned_url"]
+              assert urllib.parse.urlparse(url).scheme=="https"
+              upload=urllib.request.Request(url, data=content, method="PUT", headers={
+                  "Content-Disposition":'attachment; filename="korean-classic-data.zip"',
+                  "Content-MD5":base64.b64encode(digest).decode("ascii")})
+              try:
+                  with opener.open(upload,timeout=120) as res:
+                      print("Archive transfer status:",res.status,flush=True)
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError(f"Archive transfer HTTP {exc.code}") from None
+              api("POST",f"/uploads/{uid}/finalise")
+              for _ in range(30):
+                  state=api("GET",f"/uploads/{uid}")["data"]["state"]
+                  if state=="available":
+                      break
+                  time.sleep(4)
+              else:
+                  raise RuntimeError("Upload not available; stopped before publication")
+              result=api("POST","/mod-files",{
+                  "upload_id":uid,"mod_id":MOD_ID,"name":NAME,"version":VERSION,
+                  "description":FILE_NOTE,"file_category":"main","primary_mod_manager_download":True,
+                  "allow_mod_manager_download":True,"update_mod_version":True,
+                  "show_requirements_pop_up":False})
+              print("Create file result received.",flush=True)
+              v=find_version(rows())
+              assert v is not None, "File publication not confirmed; stopped"
+          else:
+              print("Matching version already exists; not uploading twice.",flush=True)
+          assert v["category"]=="main" and v["size_in_bytes"]==2403028
+          assert v["is_primary"], "Uploaded file is not primary; stopped"
+          m=mod()
+          assert m["version"]==VERSION, "Main page version was not updated"
+          desc=m["description"]
+          if MARK not in desc:
+              new_block=(
+                MARK+" (2.4.35-native.1)<br /><br />\n"
+                "공식 RPU 2.4.35 원문에 맞춰 레베카 경고 대사 5개를 추가하고 기존 번역 10개를 수정했습니다. 기존 번역과 영상 자막 개선은 유지됩니다.<br /><br />\n"
+                "[b]설치 안내 (2.4.35)[/b]<br />\n"
+                "1. 공식 RPU 2.4.35 게임 폴더와 세이브를 백업합니다.<br />\n"
+                "2. Main Files의 [b]RPU 2.4.35 Korean Data Only[/b] ZIP을 게임 실행 폴더에 압축 해제합니다.<br />\n"
+                "3. 한국어 표시는 [url=https://www.nexusmods.com/fallout2/mods/185]별도 Korean Text Engine[/url]의 안내를 따르세요. RPU 2.4.35와 sfall 4.5.2의 한글 출력 호환성은 미검증입니다.<br />\n"
+                "[b]주의:[/b] 이번 파일은 번역 데이터 전용이며 sfall/HRP DLL 및 실행 파일을 포함하지 않습니다. 아래의 2.4.34 전용 HRP DLL을 2.4.35에 사용하지 마세요.<br /><br />\n"
+                "CP949, 메시지 ID, ZIP 무결성 및 자동 테스트를 통과했습니다. 실제 게임 실행과 새로운 sfall/HRP 한글 표시·줄바꿈은 미검증입니다.<br />\n"
+                "[url=https://github.com/munument1/Fallout2-RPU-KR/releases/tag/v2.4.35-native.1]GitHub 최신 릴리스[/url]<br /><br />\n"
+                "[size=5][b]이전 버전 안내 - 공식 RPU 2.4.34 전용[/b][/size]<br />\n"
+                "[b]아래 안내 및 통합 HRP 파일은 2.4.34 사용자에게만 해당합니다.[/b]<br /><br />\n"
+              )
+              assert desc==old_desc, "Description changed concurrently; stopped"
+              api("PATCH",f"/mods/{MOD_ID}",{"description":new_block+desc})
+          else:
+              print("Latest description already present",flush=True)
+          changes=api("GET",f"/mods/{MOD_ID}/changelogs?page=1&page_size=100")["data"]
+          matches=[c for c in changes if c["version"]==VERSION]
+          if not matches:
+              api("POST",f"/mods/{MOD_ID}/changelogs",{"version":VERSION,"changelog":CHANGELOG})
+          elif not any(CHANGELOG in e for c in matches for e in c["entries"]):
+              raise RuntimeError("Unexpected existing changelog; stopped")
+          m=mod()
+          assert m["version"]==VERSION and MARK in m["description"] and "[b]아래 안내 및 통합 HRP 파일은 2.4.34 사용자에게만 해당합니다.[/b]" in m["description"]
+          assert old_desc in m["description"] if MARK not in old_desc else True
+          changes=api("GET",f"/mods/{MOD_ID}/changelogs?page=1&page_size=100")["data"]
+          assert any(c["version"]==VERSION and any(CHANGELOG in e for e in c["entries"]) for c in changes)
+          final_rows=rows()
+          assert {str(x['id']) for x in existing} <= {str(x['id']) for x in final_rows}, 'Legacy file row missing'
+          v=find_version(final_rows)
+          assert v is not None and v["category"]=="main" and v["is_primary"]
+          # Pending scan is a valid published state; never claim cleared if pending.
+          print("NEXUS_PUBLISHED", json.dumps({k:v[k] for k in ("id","game_scoped_id","name","version","security_scan_status","size_in_bytes")},ensure_ascii=False),flush=True)
+          print("DESCRIPTION_AND_CHANGELOG_VERIFIED",flush=True)
+          
+          PY
