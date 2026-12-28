@@ -86,19 +86,43 @@ jobs:
           if v is None:
               assert m["version"] in ("2.4.34-kr1.5", "2.4.35-native.1"), "Unexpected mod version; stopped"
               assert any(x["category"]=="main" and "2.4.34" in x["version"] for x in existing), "Expected legacy main not found; stopped"
-              digest=hashlib.md5(content).digest()
-              session=api("POST","/uploads",{"size_bytes":len(content),"filename":"korean-classic-data.zip","md5":digest.hex()})["data"]
+              # Follow the official Nexus upload-action multipart protocol.
+              import xml.etree.ElementTree as ET
+              import re
+              session=api("POST","/uploads/multipart",{"size_bytes":str(len(content)),"filename":"korean-classic-data.zip"})["data"]
               uid=session["id"]
-              url=session["presigned_url"]
-              assert urllib.parse.urlparse(url).scheme=="https"
-              upload=urllib.request.Request(url, data=content, method="PUT", headers={
-                  "Content-Disposition":'attachment; filename="korean-classic-data.zip"',
-                  "Content-MD5":base64.b64encode(digest).decode("ascii")})
-              try:
-                  with opener.open(upload,timeout=120) as res:
-                      print("Archive transfer status:",res.status,flush=True)
-              except urllib.error.HTTPError as exc:
-                  raise RuntimeError(f"Archive transfer HTTP {exc.code}") from None
+              urls=session["part_presigned_urls"]
+              part_size=int(session["part_size_bytes"])
+              assert len(urls)==(len(content)+part_size-1)//part_size
+              def transfer(method,url,data,content_type):
+                  assert urllib.parse.urlparse(url).scheme=="https"
+                  req=urllib.request.Request(url,data=data,method=method,headers={"Content-Type":content_type,"Content-Length":str(len(data))})
+                  try:
+                      with opener.open(req,timeout=120) as res:
+                          print("Archive transfer:",method,res.status,flush=True)
+                          return res.headers.get("ETag"),res.read()
+                  except urllib.error.HTTPError as exc:
+                      try:
+                          code=ET.fromstring(exc.read(8192)).findtext("Code") or "unknown"
+                          code=code if re.fullmatch("[A-Za-z0-9_]{1,80}",code) else "unknown"
+                      except Exception:
+                          code="unknown"
+                      raise RuntimeError(f"Archive transfer {method} HTTP {exc.code} ({code})") from None
+              root=ET.Element("CompleteMultipartUpload")
+              for i,url in enumerate(urls):
+                  part=content[i*part_size:(i+1)*part_size]
+                  etag,_=transfer("PUT",url,part,"application/octet-stream")
+                  assert etag, "Storage did not return ETag"
+                  elem=ET.SubElement(root,"Part")
+                  ET.SubElement(elem,"PartNumber").text=str(i+1)
+                  ET.SubElement(elem,"ETag").text=etag.strip('"')
+              _,body=transfer("POST",session["complete_presigned_url"],ET.tostring(root,encoding="utf-8"),"application/xml")
+              if body:
+                  try:
+                      result_xml=ET.fromstring(body)
+                      assert not result_xml.tag.endswith("Error"),"Storage returned multipart completion error"
+                  except ET.ParseError:
+                      pass
               api("POST",f"/uploads/{uid}/finalise")
               for _ in range(30):
                   state=api("GET",f"/uploads/{uid}")["data"]["state"]
