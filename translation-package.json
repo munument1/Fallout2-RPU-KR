@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "mod": "RPU",
-  "baseline": "RPU 2.4.34",
+  "baseline": "RPU 2.4.35",
   "engine_repository": "https://github.com/munument1/Fallout2-Korean-Text-Engine",
-  "engine_validation": "Automated CP949 subtitle/package checks; sfall 4.5.1 appearance adapter requires Korean Text Engine v1.2.4. Visual replay verification pending.",
+  "engine_validation": "CP949 / MSG and subtitle package checks only; sfall 4.5.2 and HRP runtime compatibility not tested. No HRP or engine DLL included.",
   "sources": [
     {
       "from": "mods/rpu",
